@@ -73,7 +73,7 @@ class ExecutableTests(unittest.TestCase):
         with patch.dict(amd_smi.os.environ, {"VRGDG_AMD_SMI": "/opt/rocm/bin/amd-smi"}), \
                 patch.object(amd_smi.os.path, "isfile", return_value=True), patch.object(amd_smi.os, "access", return_value=True):
             self.assertEqual(amd_smi.find_amd_smi(), "/opt/rocm/bin/amd-smi")
-        with patch.dict(amd_smi.os.environ, {"VRGDG_AMD_SMI": "/opt/rocm/bin/amd-smi"}), \
+        with patch.dict(amd_smi.os.environ, {"VRGDG_AMD_SMI": "/vrgdg-test/not-installed/amd-smi"}), \
                 patch.object(amd_smi.shutil, "which", return_value="/usr/bin/amd-smi"):
             self.assertIsNone(amd_smi.find_amd_smi(), "an explicit setting that does not exist stays broken instead of hiding behind the PATH")
 
